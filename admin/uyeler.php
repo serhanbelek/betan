@@ -50,11 +50,15 @@ require_once __DIR__ . '/admin_header.php';
 
 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
     <h4 class="section-title mb-0"><i class="fas fa-users me-2"></i>Üye Yönetimi</h4>
-    <form method="GET" class="d-flex gap-2">
-        <input type="text" name="q" class="form-control form-control-sm" placeholder="Kullanıcı adı / e-posta ara..." value="<?php echo e($search); ?>" style="width:250px">
-        <button type="submit" class="btn btn-gold btn-sm"><i class="fas fa-search"></i></button>
+    <div class="d-flex gap-2">
+        <!-- Client-side search (JS-powered) -->
+        <input type="text" id="adminUserSearch" class="form-control form-control-sm" placeholder="Kullanıcı adı / e-posta ara..." style="width:250px">
+        <!-- Server-side search fallback -->
+        <form method="GET" class="d-flex gap-2">
+            <button type="submit" class="btn btn-gold btn-sm" style="display:none"></button>
+        </form>
         <?php if ($search): ?><a href="<?php echo SITE_URL; ?>/admin/uyeler.php" class="btn btn-outline-gold btn-sm">Temizle</a><?php endif; ?>
-    </form>
+    </div>
 </div>
 
 <?php if ($error): ?>
@@ -83,7 +87,7 @@ require_once __DIR__ . '/admin_header.php';
                     <tr><td colspan="7" class="text-center text-muted py-4">Kullanıcı bulunamadı.</td></tr>
                 <?php endif; ?>
                 <?php foreach ($users as $u): ?>
-                <tr>
+                <tr data-user="<?php echo e(strtolower($u['username'] . ' ' . $u['email'])); ?>">
                     <td class="text-muted"><?php echo (int)$u['id']; ?></td>
                     <td class="fw-semibold">
                         <?php echo e($u['username']); ?>
@@ -92,7 +96,7 @@ require_once __DIR__ . '/admin_header.php';
                         <?php endif; ?>
                     </td>
                     <td class="text-muted small"><?php echo e($u['email']); ?></td>
-                    <td>
+                    <td class="role-badge-cell">
                         <?php
                         echo match ($u['role']) {
                             'admin' => '<span class="badge-admin">ADMIN</span>',
@@ -104,7 +108,7 @@ require_once __DIR__ . '/admin_header.php';
                     <td class="text-muted small"><?php echo e(date('d.m.Y', strtotime($u['created_at']))); ?></td>
                     <td>
                         <?php if ((int)$u['id'] !== (int)$_SESSION['user_id']): ?>
-                        <form method="POST" class="d-flex gap-1 align-items-center">
+                        <form class="ajax-role-form d-flex gap-1 align-items-center">
                             <input type="hidden" name="csrf_token" value="<?php echo e(generateCsrfToken()); ?>">
                             <input type="hidden" name="action" value="role_change">
                             <input type="hidden" name="user_id" value="<?php echo (int)$u['id']; ?>">
@@ -121,11 +125,11 @@ require_once __DIR__ . '/admin_header.php';
                     </td>
                     <td>
                         <?php if ((int)$u['id'] !== (int)$_SESSION['user_id'] && $u['role'] !== 'admin'): ?>
-                        <form method="POST" onsubmit="return confirm('Bu kullanıcıyı silmek istediğinizden emin misiniz?')">
+                        <form method="POST">
                             <input type="hidden" name="csrf_token" value="<?php echo e(generateCsrfToken()); ?>">
                             <input type="hidden" name="action" value="delete_user">
                             <input type="hidden" name="user_id" value="<?php echo (int)$u['id']; ?>">
-                            <button type="submit" class="btn btn-sm" style="background:rgba(255,68,68,.1);color:#ff8888;border:1px solid #ff4444">
+                            <button type="submit" class="btn btn-sm" data-confirm="Bu kullanıcıyı silmek istediğinizden emin misiniz?" style="background:rgba(255,68,68,.1);color:#ff8888;border:1px solid #ff4444">
                                 <i class="fas fa-trash"></i>
                             </button>
                         </form>

@@ -86,12 +86,28 @@ require_once __DIR__ . '/includes/header.php';
 
                         <div class="mb-3">
                             <label class="form-label"><i class="fas fa-lock me-1"></i>Şifre</label>
-                            <input type="password" name="password" class="form-control" placeholder="En az 6 karakter" required minlength="6">
+                            <div class="password-toggle">
+                                <input type="password" id="passwordInput" name="password" class="form-control" placeholder="En az 6 karakter" required minlength="6" style="padding-right:40px">
+                                <i class="toggle-eye fas fa-eye-slash"></i>
+                            </div>
+                            <div class="mt-2">
+                                <div class="progress-gold">
+                                    <div class="progress-fill" id="passwordStrength" style="width:0%"></div>
+                                </div>
+                                <div class="d-flex justify-content-between mt-1">
+                                    <small class="text-muted" style="font-size:.75rem">Şifre gücü</small>
+                                    <small id="strengthLabel" style="font-size:.75rem"></small>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="mb-4">
                             <label class="form-label"><i class="fas fa-lock me-1"></i>Şifre Tekrar</label>
-                            <input type="password" name="password2" class="form-control" placeholder="Şifrenizi tekrar girin" required>
+                            <div class="password-toggle">
+                                <input type="password" id="password2Input" name="password2" class="form-control" placeholder="Şifrenizi tekrar girin" required style="padding-right:40px">
+                                <i class="toggle-eye fas fa-eye-slash"></i>
+                            </div>
+                            <div id="pwMatchMsg" class="mt-1" style="font-size:.78rem"></div>
                         </div>
 
                         <button type="submit" class="btn btn-gold w-100 py-2">

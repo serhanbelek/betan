@@ -70,7 +70,10 @@ require_once __DIR__ . '/includes/header.php';
 
                         <div class="mb-4">
                             <label class="form-label"><i class="fas fa-lock me-1"></i>Şifre</label>
-                            <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+                            <div class="password-toggle">
+                                <input type="password" id="loginPassword" name="password" class="form-control" placeholder="••••••••" required style="padding-right:40px">
+                                <i class="toggle-eye fas fa-eye-slash"></i>
+                            </div>
                         </div>
 
                         <button type="submit" class="btn btn-gold w-100 py-2">
@@ -79,9 +82,12 @@ require_once __DIR__ . '/includes/header.php';
                     </form>
 
                     <hr class="my-4" style="border-color: #2a2a2a;">
-                    <p class="text-center text-muted small mb-0">
+                    <p class="text-center text-muted small mb-1">
                         Hesabınız yok mu?
                         <a href="<?php echo SITE_URL; ?>/register.php" class="text-gold text-decoration-none fw-semibold">Kayıt Ol</a>
+                    </p>
+                    <p class="text-center text-muted small mb-0">
+                        <a href="#" class="text-muted text-decoration-none" style="font-size:.82rem"><i class="fas fa-question-circle me-1"></i>Şifremi Unuttum</a>
                     </p>
                 </div>
             </div>
